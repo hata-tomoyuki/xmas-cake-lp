@@ -1,0 +1,160 @@
+/* クリスマスケーキ予約LP
+   色・書体・余白は、すぐ下の :root でまとめて変えられる */
+:root {
+  /* 色 */
+  --color-bg: #0b1430;      /* 夜の紺 */
+  --color-main: #fbf3e4;    /* 生クリーム */
+  --color-button: #c41f30;  /* 苺の赤 */
+  --color-button-hover: #a81525;
+  --color-gold: #ecc987;    /* 丸い光に合わせた淡い金色 */
+  --color-bg-soft: #14214b; /* 少し明るい紺（予約の流れ） */
+  --color-bg-deep: #070d21; /* いちばん濃い紺（フッター） */
+  /* 書体 */
+  --font: "Kaisei Opti", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  /* 余白 */
+  --gutter: clamp(20px, 4vw, 64px);
+  --header-height: 88px;
+  --section-space: clamp(72px, 8vw, 120px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--color-bg); color: var(--color-main); font: 500 16px/1.9 var(--font); }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--color-main); outline-offset: 4px; }
+.nb { display: inline-block; text-indent: 0; }  /* この語のかたまりの途中では改行しない */
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-height); padding: 0 var(--gutter); }
+.logo { font-size: 20px; line-height: 1.4; letter-spacing: .06em; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 40px; border-radius: 999px; background: var(--color-button); color: #fff8ec; font-size: 18px; line-height: 1.4; letter-spacing: .06em; white-space: nowrap; transition: background-color .2s; }
+.button:hover { background: var(--color-button-hover); }
+.header .button { min-height: 44px; padding: 0 24px; font-size: 16px; }
+@media (max-width: 767px) {
+  :root { --header-height: 64px; }
+  .logo { font-size: clamp(14px, 4.3vw, 16px); letter-spacing: .02em; white-space: nowrap; }
+  .header .button { padding: 0 18px; font-size: 15px; }
+}
+
+/* ---------- 1. FV ---------- */
+.header { position: absolute; inset: 0 0 auto; z-index: 3; }
+.logo { text-shadow: 0 0 6px var(--color-bg), 0 0 14px var(--color-bg); }
+/* --w は拡大した写真の幅。文字と写真の位置は、この幅をもとに決めている */
+.fv { --w: min(146vw, calc((100svh - 96px) * 3.07), 2600px); position: relative; display: flex; align-items: center; height: calc(var(--w) * .325 + 96px); min-height: 620px; overflow: hidden; }
+.photo { position: absolute; top: calc(96px - var(--w) * .1439); left: calc(71.5vw - var(--w) * .495); width: var(--w); }
+.photo img { width: 100%; height: auto; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--color-bg) 10%, rgb(11 20 48 / .94) 18%, rgb(11 20 48 / .55) 24%, rgb(11 20 48 / .18) 30%, transparent 36%); }
+/* 丸い光：明るい玉が文字とケーキに重ならないよう、1枚の素材から必要な部分だけを見せる。--u は素材の1px分の長さ */
+.lights { --u: calc(var(--w) / 2102); position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 86%, var(--color-bg)); }
+.lights::before, .lights::after, .period::after { content: ""; position: absolute; background: url("../image/option/light-bokeh.jpg") no-repeat; background-size: calc(var(--u) * 1600) auto; mix-blend-mode: screen; pointer-events: none; }
+/* いちばん大きな光は丸いまま残し、そのまわりだけ左端と下端をぼかす */
+.lights::before { top: 0; left: max(var(--u) * 345, 350px); width: calc(var(--u) * 345); height: calc(var(--u) * 290); -webkit-mask: radial-gradient(circle at calc(var(--u) * 75) calc(var(--u) * 148), #000 calc(var(--u) * 57), transparent calc(var(--u) * 74)), linear-gradient(to right, transparent, rgb(0 0 0 / .3) 5%, #000 13%), linear-gradient(to top, transparent, #000 14%); -webkit-mask-composite: source-over, source-in; mask: radial-gradient(circle at calc(var(--u) * 75) calc(var(--u) * 148), #000 calc(var(--u) * 57), transparent calc(var(--u) * 74)), linear-gradient(to right, transparent, rgb(0 0 0 / .3) 5%, #000 13%), linear-gradient(to top, transparent, #000 14%); mask-composite: add, intersect; }
+.lights::after { top: calc(96px + var(--u) * 428); left: calc(71.5vw - var(--u) * 663); width: calc(var(--u) * 200); height: calc(var(--u) * 170); background-position: calc(var(--u) * -100) calc(var(--u) * -310); -webkit-mask: radial-gradient(closest-side, #000 75%, transparent); mask: radial-gradient(closest-side, #000 75%, transparent); }
+.period::after { display: none; }
+.words { position: relative; padding: 72px 0 0 var(--gutter); }
+.eyebrow { color: var(--color-gold); font-size: 18px; letter-spacing: .08em; }
+h1 { margin-top: 10px; font-weight: 700; font-size: calc(var(--w) * .0262); line-height: 1.5; letter-spacing: .01em; white-space: nowrap; }
+.lead { max-width: 24em; margin-top: 18px; font-size: clamp(16px, 1.1vw, 19px); }
+.period { position: relative; margin-top: 24px; font-size: 17px; line-height: 1.7; }
+.period > span { display: block; }
+.period b { color: var(--color-gold); font-size: 24px; font-weight: 700; }
+.words .button { margin-top: 28px; }
+@media (max-width: 1179px) { .lights::after { display: none; } }
+@media (max-width: 1023px) {
+  .fv { --w: min(260vw, 1700px); display: block; height: auto; min-height: 0; padding-top: calc(var(--w) * .318 + 84px); }
+  .photo { top: calc(84px - var(--w) * .1439); left: calc(50% - var(--w) * .495); }
+  .photo::after { background: linear-gradient(to bottom, transparent 41%, var(--color-bg) 46.5%); background-size: 100% 150%; }
+  .lights, .period { --u: clamp(.42px, .13vw, .7px); }
+  .lights { top: calc(var(--w) * .318 + 84px); background: none; }
+  .lights::before { top: calc(15px - var(--u) * 183); left: auto; right: 0; width: calc(var(--u) * 310); height: calc(var(--u) * 340); background-position: calc(var(--u) * -1290) calc(var(--u) * -200); -webkit-mask: radial-gradient(circle at calc(var(--u) * 265) calc(var(--u) * 183), #000 calc(var(--u) * 58), transparent calc(var(--u) * 115)); mask: radial-gradient(circle at calc(var(--u) * 265) calc(var(--u) * 183), #000 calc(var(--u) * 58), transparent calc(var(--u) * 115)); }
+  .lights::after { display: none; }
+  .period::after { display: block; right: calc(12px - var(--u) * 102); bottom: calc(50% - var(--u) * 90); width: calc(var(--u) * 200); height: calc(var(--u) * 220); background-position: calc(var(--u) * -1350) calc(var(--u) * -500); -webkit-mask: radial-gradient(circle at calc(var(--u) * 98) calc(var(--u) * 130), #000 calc(var(--u) * 42), transparent calc(var(--u) * 88)); mask: radial-gradient(circle at calc(var(--u) * 98) calc(var(--u) * 130), #000 calc(var(--u) * 42), transparent calc(var(--u) * 88)); }
+  .words { width: min(100%, 560px); margin: 0 auto; padding: 0 var(--gutter) 44px; }
+  .eyebrow { font-size: 16px; }
+  h1 { margin-top: 4px; font-size: clamp(26px, 8.2vw, 46px); }
+  .lead { max-width: none; margin-top: 12px; }
+  .period { margin-top: 16px; font-size: 16px; }
+  .period b { font-size: 21px; }
+  .words .button { width: 100%; margin-top: 22px; }
+}
+
+/* ---------- 共通：見出し ---------- */
+html { scroll-behavior: smooth; }
+p, li { word-break: auto-phrase; }  /* 対応ブラウザでは、語の途中で改行しない */
+h2 { font-weight: 700; font-size: clamp(27px, 3.3vw, 46px); line-height: 1.45; letter-spacing: .02em; }
+h3 { font-weight: 700; font-size: 23px; line-height: 1.5; }
+ul, ol { padding: 0; list-style: none; }
+
+/* ---------- 2. ケーキ3種 ---------- */
+.cakes { padding: var(--section-space) 0; background: var(--color-main); color: var(--color-bg); }
+.cakes-head { padding: 0 var(--gutter); text-align: center; }
+.cakes-head p { margin-top: 10px; }
+/* 背景の似た3枚の写真をすき間なく並べ、1つの長いテーブルに見せる */
+.cake-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; }
+.cake img { width: 100%; height: clamp(240px, 33.4vw, 560px); object-fit: cover; }
+.cake-text { max-width: 440px; margin: 0 auto; padding: 28px clamp(20px, 2.6vw, 40px) 0; }
+.cake-text p { margin: 8px 0 20px; }
+.price li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; padding: 8px 0; border-top: 1px solid rgb(11 20 48 / .22); }
+.price b { font-size: 25px; font-weight: 700; line-height: 1.4; }
+
+/* ---------- 3. 予約の流れ ---------- */
+/* 下へ向かって、次の予約ブロックと同じ紺に変わる */
+.flow { padding: var(--section-space) 0; background: linear-gradient(to bottom, var(--color-bg-soft) 20%, var(--color-bg)); }
+.flow h2 { padding: 0 var(--gutter); text-align: center; }
+/* 番号を、横に渡した線に下がる灯りに見立てる。列の幅は、上のケーキ3種とそろう */
+.steps { position: relative; margin-top: 28px; }
+.string { position: absolute; top: 0; left: 0; width: 100%; height: 120px; fill: none; stroke: var(--color-gold); stroke-width: 1.5; opacity: .65; }
+.string path { vector-effect: non-scaling-stroke; }
+.steps ol { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step { padding: 20px clamp(16px, 2.6vw, 40px) 0; text-align: center; }
+.step:nth-child(2) { padding-top: 54px; }  /* 線のたるみに合わせて下げる */
+.step-number { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: var(--color-gold); color: var(--color-bg); font-size: 32px; font-weight: 700; line-height: 1; box-shadow: 0 0 32px rgb(236 201 135 / .45); }
+.step p { max-width: 19em; margin: 6px auto 0; }
+.notes { width: fit-content; max-width: calc(100% - var(--gutter) * 2); margin: 52px auto 0; font-size: 15px; }
+.notes li { padding-left: 1em; text-indent: -1em; }
+.notes li::before { content: "・"; }
+
+/* ---------- 4. 予約ボタン ---------- */
+.reserve { position: relative; overflow: hidden; padding: calc(var(--section-space) * 1.25) var(--gutter); text-align: center; }
+.reserve::before, .reserve::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50%; background: url("../image/option/light-bokeh.jpg") no-repeat; background-size: max(100vw, 1100px) auto; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+.reserve::before { left: 0; background-position: left top; }
+.reserve::after { right: 0; background-position: right 25%; }
+.reserve-inner { position: relative; }
+.reserve h2 { font-size: clamp(27px, 4.2vw, 58px); }
+.reserve h2 b { color: var(--color-gold); }
+.reserve p { margin: 12px 0 32px; font-size: 18px; }
+
+/* ---------- フッター ---------- */
+.footer { display: grid; grid-template-columns: auto minmax(0, auto); justify-content: space-between; gap: 12px 40px; padding: 48px var(--gutter); background: var(--color-bg-deep); font-size: 15px; }
+.footer .logo { white-space: nowrap; }
+.footer .note { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cake-text { padding-right: 16px; padding-left: 16px; }
+  h3 { font-size: 20px; }
+  .price li, .price b { display: block; }
+  .price b { font-size: 22px; }
+  .reserve::before, .reserve::after { background-size: 900px auto; }
+}
+@media (max-width: 767px) {
+  .cakes { padding-bottom: 56px; }
+  .cake-list { grid-template-columns: 1fr; gap: 48px; margin-top: 32px; }
+  .cake img { height: auto; aspect-ratio: 4 / 3; }
+  .cake-text { max-width: none; padding: 20px var(--gutter) 0; }
+  .cake-text p { margin: 6px 0 14px; }
+  .string { display: none; }
+  .steps { margin-top: 32px; }
+  .steps ol { grid-template-columns: 1fr; gap: 28px; padding: 0 var(--gutter); }
+  .step, .step:nth-child(2) { display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; padding: 0; text-align: left; }
+  .step-number { width: 56px; height: 56px; margin: 0; font-size: 26px; }
+  .step p { max-width: none; margin: 4px 0 0; }
+  .notes { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgb(251 243 228 / .3); }
+  .step h3 { margin-top: 0; font-size: 21px; }
+  .reserve { padding: 150px var(--gutter); }
+  .reserve::before, .reserve::after { height: 140px; background-size: 560px auto; }
+  .reserve::before { bottom: auto; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+  .reserve::after { top: auto; background-position: right -105px; -webkit-mask-image: linear-gradient(transparent, #000 25%); mask-image: linear-gradient(transparent, #000 25%); }
+  .reserve p { margin: 8px 0 26px; font-size: 16px; }
+  .reserve .button { width: 100%; }
+  .footer { grid-template-columns: 1fr; padding: 40px var(--gutter); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
